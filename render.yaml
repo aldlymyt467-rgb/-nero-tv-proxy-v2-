@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: nero-tv-animedoc-proxy
+    runtime: docker
+    plan: free
+    rootDir: animedoc-proxy
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: CAMANIME_API_KEY
+        sync: false
+      - key: CAMANIME_BASE_URL
+        value: "https://camanjme.camanime.workers.dev"
+      - key: CAMANIME_DAILY_LIMIT
+        value: "1000"
+      - key: CAMANIME_COMMERCIAL_APPROVED
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        sync: false
